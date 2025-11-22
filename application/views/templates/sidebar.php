@@ -42,6 +42,10 @@
                         </ul>
                     </li>
                     <li>
+                        <a href="<?= base_url('admin/naik_kelas'); ?>">
+                            <i class="fa fa-exchange"></i> Naik/Tinggal Kelas </a>
+                    </li>
+                    <li>
                         <a href="<?= base_url('admin/laporan'); ?>">
                             <i class="fa fa-bar-chart-o"></i> Laporan Keuangan
                         </a>

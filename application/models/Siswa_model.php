@@ -153,4 +153,37 @@ class Siswa_model extends CI_Model {
         $this->db->order_by('id_ta', 'DESC');
         return $this->db->get('tahun_ajaran')->result();
     }
+
+    public function get_siswa_by_kelas($id_kelas = NULL) {
+    $this->db->select('s.id_siswa, s.nisn, s.nama_lengkap, k.nama_kelas, k.jurusan, ta.tahun_ajaran');
+    $this->db->from('siswa s');
+    $this->db->join('kelas k', 'k.id_kelas = s.id_kelas', 'left');
+    $this->db->join('tahun_ajaran ta', 'ta.id_ta = s.id_ta', 'left');
+
+    if ($id_kelas !== NULL) {
+        $this->db->where('s.id_kelas', $id_kelas);
+    }
+    
+    $this->db->order_by('k.nama_kelas', 'ASC');
+    $this->db->order_by('s.nama_lengkap', 'ASC');
+    
+    return $this->db->get()->result();
+}
+
+/**
+ * Melakukan update massal (batch update) pada kolom id_kelas siswa.
+ * @param array $data_batch Array data update [['id_siswa' => x, 'id_kelas' => y], ...]
+ * @return int Jumlah baris yang berhasil diupdate
+ */
+public function update_kelas_batch($data_batch) {
+    // Memastikan $data_batch adalah array yang tidak kosong
+    if (empty($data_batch)) {
+        return 0;
+    }
+    
+    // Perintah untuk melakukan update massal pada kolom id_kelas berdasarkan id_siswa
+    $this->db->update_batch('siswa', $data_batch, 'id_siswa');
+    
+    return $this->db->affected_rows();
+}
 }

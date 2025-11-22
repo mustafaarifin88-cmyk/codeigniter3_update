@@ -745,4 +745,55 @@ public function delete_siswa($id) {
     $this->load->view('admin/laporan/cetak_laporan_view', $data);
 }
 
+public function naik_kelas() {
+    $this->load->model('Siswa_model');
+    $this->load->model('Kelas_model'); // Asumsi Anda punya model ini
+
+    $data['title'] = 'Form Naik Kelas/Tinggal Kelas';
+    // Ambil semua daftar kelas untuk dropdown tujuan
+    $data['kelas_list'] = $this->Kelas_model->get_all(); 
+    // Ambil semua siswa (tanpa filter kelas) untuk ditampilkan
+    $data['siswa_list'] = $this->Siswa_model->get_siswa_by_kelas(); 
+
+    $this->load->view('templates/header', $data);
+    $this->load->view('admin/form_naik_kelas', $data);
+    $this->load->view('templates/footer');
+}
+
+/**
+ * Memproses perubahan Kelas (Naik atau Tinggal)
+ */
+public function proses_naik_kelas() {
+    $this->load->model('Siswa_model');
+
+    // 1. Ambil input dari form
+    $siswa_dipilih = $this->input->post('id_siswa_dipilih'); // Array ID Siswa yang dicentang
+    $id_kelas_tujuan = $this->input->post('id_kelas_tujuan'); // ID Kelas Baru
+
+    // Validasi input
+    if (empty($siswa_dipilih) || empty($id_kelas_tujuan)) {
+        $this->session->set_flashdata('error', 'Pilih minimal satu siswa dan kelas tujuan.');
+        redirect('admin/naik_kelas');
+    }
+
+    $data_batch = [];
+    foreach ($siswa_dipilih as $id_siswa) {
+        $data_batch[] = [
+            'id_siswa' => $id_siswa,
+            'id_kelas' => $id_kelas_tujuan
+        ];
+    }
+
+    // 2. Lakukan update massal
+    $rows_affected = $this->Siswa_model->update_kelas_batch($data_batch);
+
+    if ($rows_affected > 0) {
+        $this->session->set_flashdata('success', $rows_affected . ' data siswa berhasil diperbarui kelasnya.');
+    } else {
+        $this->session->set_flashdata('error', 'Gagal memperbarui kelas. Tidak ada perubahan data.');
+    }
+
+    redirect('admin/naik_kelas');
+}
+
 }

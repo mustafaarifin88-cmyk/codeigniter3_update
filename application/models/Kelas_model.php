@@ -106,4 +106,11 @@ class Kelas_model extends CI_Model {
     public function count_all_kelas() {
         return $this->db->count_all($this->table);
     }
+
+    public function get_all() {
+        // Mengurutkan berdasarkan nama_kelas dan jurusan (misalnya: X TKJ, XI TKJ, XII TKJ)
+        $this->db->order_by('nama_kelas', 'ASC'); 
+        $this->db->order_by('jurusan', 'ASC');
+        return $this->db->get($this->table)->result();
+    }
 }
