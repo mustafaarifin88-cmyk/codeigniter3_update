@@ -1,0 +1,100 @@
+/*
+ * CUSTOM STYLESHEET
+ * Digunakan untuk menimpa gaya Gentelella atau menambahkan gaya spesifik.
+ * Pastikan file ini dimuat setelah custom.min.css di header.php.
+ */
+
+/* 1. Kustomisasi Sidebar Foto Profil */
+/* Memastikan foto profil di sidebar terlihat bagus, terutama saat ganti gambar */
+.profile_pic img {
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    width: 65%; /* Atur ukuran agar lebih proporsional */
+    height: auto;
+}
+.profile_info h2 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 5px;
+    color: #ECF0F1; /* Warna teks yang kontras */
+}
+
+
+/* 2. Styling untuk Dashboard Counts (Contoh: Info Box) */
+.tile_stats_count {
+    padding: 10px 10px 10px 20px;
+    border-bottom: 3px solid #E6E9ED;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,.05);
+}
+.tile_stats_count:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,.1);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+.tile_stats_count .count {
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+/* 3. Perbaikan Tampilan Alert (Flashdata) */
+/* Membuat alert flashdata lebih menonjol */
+.alert {
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 25px;
+    opacity: 0.95;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+/* 4. Tampilan Tombol Aksi di CRUD */
+/* Membuat tombol aksi di tabel terlihat lebih kompak */
+.action-buttons a, .action-buttons button {
+    margin-right: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 5px;
+}
+.btn-delete {
+    background-color: #E74C3C;
+    border-color: #E74C3C;
+}
+
+/* 5. Styling untuk Form Upload Foto (Profile Update) */
+.profile-img-preview {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 5px solid #ECF0F1;
+}
+
+/* 6. Memastikan modal update terlihat baik */
+#updateModal .modal-body ul {
+    padding-left: 20px;
+}
+#updateModal .modal-body li {
+    margin-bottom: 5px;
+}
+
+/* 7. Perbaikan Top Nav Profile Picture agar seragam */
+.top_nav .nav > li > a img#top-profile-img {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    margin-top: -5px;
+}
